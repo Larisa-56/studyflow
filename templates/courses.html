@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Курсы — StudyFlow{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Курсы</h1>
+    <p class="muted">
+        По три коротких урока в каждом курсе. Раскрой урок, чтобы увидеть
+        ключевые пункты. Прогресс здесь не сохраняется — это следующий шаг.
+    </p>
+
+    <div class="controls">
+        <button type="button" class="btn btn-secondary" id="expandAll">Развернуть все</button>
+        <button type="button" class="btn btn-secondary" id="collapseAll">Свернуть все</button>
+    </div>
+</section>
+
+<section class="course-list" id="courseList">
+    {% for course in courses %}
+    <article class="course">
+        <header class="course-head">
+            <span class="course-icon" aria-hidden="true">{{ course.icon }}</span>
+            <div>
+                <h2>{{ course.title }}</h2>
+                <p class="muted">{{ course.description }}</p>
+            </div>
+        </header>
+
+        <div class="lesson-list">
+            {% for lesson in course.lessons %}
+            <details class="lesson">
+                <summary>
+                    <span class="lesson-num">{{ loop.index }}.</span>
+                    {{ lesson.title }}
+                </summary>
+                <div class="lesson-body">
+                    <p class="lesson-summary">{{ lesson.summary }}</p>
+                    <ul>
+                        {% for point in lesson.points %}
+                        <li>{{ point }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/courses.js') }}"></script>
+{% endblock %}

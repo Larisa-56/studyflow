@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Достижения — StudyFlow{% endblock %}
+
+{% block content %}
+<style>
+    .achievement-list {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .achievement-card {
+        background: var(--bg-card, #fff);
+        border: 1px solid var(--border, #e1e7ef);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 6px 18px rgba(31, 41, 51, 0.08);
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+    }
+    .achievement-card.is-locked {
+        opacity: 0.65;
+        filter: grayscale(0.4);
+    }
+    .achievement-badge {
+        font-size: 2rem;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e5ecff;
+        flex-shrink: 0;
+    }
+    .achievement-card.is-locked .achievement-badge {
+        background: #eef2f8;
+    }
+    .achievement-body {
+        flex: 1;
+        min-width: 0;
+    }
+    .achievement-title {
+        margin: 0 0 4px;
+        font-size: 1.1rem;
+    }
+    .achievement-desc {
+        color: var(--text-muted, #5f6b7a);
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+    }
+    .achievement-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        font-size: 0.85rem;
+    }
+    .achievement-status {
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-weight: 600;
+    }
+    .achievement-status.unlocked {
+        background: #e3f7ec;
+        color: #1f8a5a;
+    }
+    .achievement-status.locked {
+        background: #eef2f8;
+        color: #5f6b7a;
+    }
+    .achievement-xp {
+        color: var(--primary-dark, #3a63d8);
+        font-weight: 600;
+    }
+    .achievement-date {
+        color: var(--text-muted, #5f6b7a);
+    }
+</style>
+
+<section class="page-head">
+    <h1>Достижения</h1>
+    <p class="muted">
+        Открывай награды за реальные шаги: пройденный урок, задачу в колонке
+        «Готово» и полную фокус-сессию. Каждое достижение начисляется один раз
+        и даёт опыт Кодику. <strong>Список открытых достижений обнуляется
+        после перезапуска сервера.</strong>
+    </p>
+</section>
+
+<section id="achievementList" class="achievement-list" aria-live="polite">
+    <p class="muted">Загрузка достижений…</p>
+</section>
+{% endblock %}

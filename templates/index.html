@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}StudyFlow — главная{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Учись спокойно. Расти вместе с Кодиком.</h1>
+    <p class="hero-subtitle">
+        StudyFlow — маленькая учебная платформа: короткие курсы,
+        канбан-доска для задач, таймер фокуса и питомец, который
+        растёт вместе с твоим прогрессом.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('courses') }}">Начать с курсов</a>
+        <a class="btn btn-secondary" href="{{ url_for('timer_view') }}">Открыть таймер</a>
+    </div>
+</section>
+
+<section class="cards">
+    <article class="card">
+        <h2>🎓 Курсы</h2>
+        <p>Четыре мини-курса: VS Code, основы Python, HTML/CSS и Git. По три коротких урока в каждом.</p>
+        <a class="card-link" href="{{ url_for('courses') }}">Перейти к курсам →</a>
+    </article>
+
+    <article class="card">
+        <h2>🗂 Канбан</h2>
+        <p>Разложи задачи по колонкам «Сделать», «В работе» и «Готово». Перетаскивай или пользуйся кнопками.</p>
+        <a class="card-link" href="{{ url_for('kanban_view') }}">Открыть доску →</a>
+    </article>
+
+    <article class="card">
+        <h2>⏱ Фокус</h2>
+        <p>Простой таймер по методике Помодоро: старт, пауза, сброс. Настраивается за пару кликов.</p>
+        <a class="card-link" href="{{ url_for('timer_view') }}">Запустить таймер →</a>
+    </article>
+
+    <article class="card">
+        <h2>🐾 Кодик</h2>
+        <p>Питомец растёт вместе с тобой: за учёбу начисляется опыт, повышается уровень и улучшается настроение.</p>
+        <a class="card-link" href="{{ url_for('pet_view') }}">Проведать Кодика →</a>
+    </article>
+</section>
+
+<section class="info-block">
+    <h2>Как это работает</h2>
+    <ol>
+        <li>Проходи короткие уроки в разделе «Курсы».</li>
+        <li>Записывай задачи на доске «Канбан».</li>
+        <li>Работай с таймером «Фокус», чтобы не отвлекаться.</li>
+        <li>Возвращайся к Кодику и получай опыт за учёбу.</li>
+    </ol>
+</section>
+{% endblock %}

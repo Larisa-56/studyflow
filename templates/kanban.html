@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Канбан — StudyFlow{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Канбан</h1>
+    <p class="muted">
+        Добавляй задачи и перемещай их между колонками.
+        Перетаскивай карточку или используй кнопки на ней.
+        <strong>Задачи живут только до перезапуска сервера.</strong>
+    </p>
+</section>
+
+<form class="add-task-form" id="addTaskForm">
+    <input
+        type="text"
+        id="taskTitle"
+        name="title"
+        placeholder="Например: пройти урок по Git"
+        maxlength="200"
+        autocomplete="off"
+        required
+    >
+    <button type="submit" class="btn btn-primary">Добавить</button>
+</form>
+
+<p class="form-error" id="formError" role="alert" hidden></p>
+
+<section class="kanban-board" id="kanbanBoard">
+    <div class="kanban-column" data-column="todo">
+        <h2 class="kanban-title">
+            <span>Сделать</span>
+            <span class="count" data-count="todo">0</span>
+        </h2>
+        <ul class="task-list" data-list="todo"></ul>
+    </div>
+
+    <div class="kanban-column" data-column="doing">
+        <h2 class="kanban-title">
+            <span>В работе</span>
+            <span class="count" data-count="doing">0</span>
+        </h2>
+        <ul class="task-list" data-list="doing"></ul>
+    </div>
+
+    <div class="kanban-column" data-column="done">
+        <h2 class="kanban-title">
+            <span>Готово</span>
+            <span class="count" data-count="done">0</span>
+        </h2>
+        <ul class="task-list" data-list="done"></ul>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/kanban.js') }}"></script>
+{% endblock %}

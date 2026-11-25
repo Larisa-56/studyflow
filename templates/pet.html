@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Кодик — StudyFlow{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Кодик</h1>
+    <p class="muted">
+        Питомец растёт вместе с твоей учёбой. Нажимай кнопки наград,
+        чтобы начислить опыт. <strong>Прогресс обнуляется после
+        перезапуска сервера.</strong>
+    </p>
+</section>
+
+<section class="pet-card">
+    <div class="pet-avatar" id="petAvatar" aria-hidden="true">🐣</div>
+
+    <div class="pet-info">
+        <h2 class="pet-name" id="petName">Кодик</h2>
+        <p class="pet-mood">
+            Настроение: <span id="petMood">—</span>
+        </p>
+        <p class="pet-level">
+            Уровень: <strong id="petLevel">—</strong>
+        </p>
+
+        <div class="xp-row">
+            <span>Опыт:</span>
+            <span id="petXpText">— / —</span>
+        </div>
+        <div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpBar">
+            <div class="xp-bar-fill" id="xpBarFill" style="width: 0%"></div>
+        </div>
+    </div>
+</section>
+
+<section class="awards">
+    <h2>Наградить за учёбу</h2>
+    <p class="muted">Одна кнопка — один короткий шаг. Уровень растёт, настроение улучшается.</p>
+    <div class="award-buttons">
+        <button type="button" class="btn btn-primary" data-xp="10">Прочитал урок (+10 XP)</button>
+        <button type="button" class="btn btn-primary" data-xp="20">Сделал задачу (+20 XP)</button>
+        <button type="button" class="btn btn-primary" data-xp="30">Сдал мини-проект (+30 XP)</button>
+    </div>
+    <p class="award-message" id="awardMessage" role="status" hidden></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pet.js') }}"></script>
+{% endblock %}
