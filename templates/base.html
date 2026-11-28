@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}StudyFlow{% endblock %}</title>
+    <title>{% block title %}Умный помощник для учебы{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <a href="{{ url_for('index') }}" class="logo">📚 StudyFlow</a>
+            <a href="{{ url_for('index') }}" class="logo">📚 Умный помощник для учебы</a>
 
             <button
                 class="menu-toggle"
@@ -37,7 +37,7 @@
     <footer class="site-footer">
         <div class="container">
             <p>
-                StudyFlow — учебный проект. Данные (задачи, питомец, достижения)
+                «Умный помощник для учебы» — учебный проект. Данные (задачи, питомец, достижения)
                 хранятся в памяти и <strong>исчезают после перезапуска сервера</strong>.
                 Сохранение в SQLite — следующий шаг.
             </p>
